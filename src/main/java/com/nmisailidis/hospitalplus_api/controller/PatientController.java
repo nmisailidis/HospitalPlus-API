@@ -2,6 +2,7 @@ package com.nmisailidis.hospitalplus_api.controller;
 
 
 
+import com.nmisailidis.hospitalplus_api.dto.PatientResponse;
 import com.nmisailidis.hospitalplus_api.entity.Patient;
 import com.nmisailidis.hospitalplus_api.dto.PatientCreationRequest;
 import com.nmisailidis.hospitalplus_api.service.PatientService;
@@ -27,38 +28,39 @@ public class PatientController {
 
 
     @GetMapping()
-    public List<Patient> getAllPatients() {
+    public List<PatientResponse> getAllPatients() {
         return patientService.getAllPatients();
     }
 
     @GetMapping("/{id}")
-    public Patient searchPatient(@PathVariable Long id) {
+    public PatientResponse searchPatient(@PathVariable Long id) {
         return patientService.searchPatient(id);
+
     }
 
     @GetMapping("/search/{amka}")
-    public Patient searchPatient(@PathVariable String amka) {
+    public PatientResponse searchPatient(@PathVariable String amka) {
         return patientService.searchPatient(amka);
     }
 
     @PostMapping()
-    public ResponseEntity<Patient> addPatient(@Valid @RequestBody PatientCreationRequest request) {
-        Patient saved = patientService.createPatient(request);
+    public ResponseEntity<PatientResponse> addPatient(@Valid @RequestBody PatientCreationRequest request) {
+        PatientResponse saved = patientService.createPatient(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
 
 
-    @PatchMapping("/{id}")
-    public ResponseEntity<Patient> updatePatient(@PathVariable Long id, @Valid @RequestBody PatientUpdateRequest request) {
-        Patient updatedPatient = patientService.updatePatient(id, request);
-        return ResponseEntity.ok(updatedPatient);
+    @PutMapping("/{id}")
+    public PatientResponse updatePatient(@PathVariable Long id, @Valid @RequestBody PatientUpdateRequest request) {
+        return patientService.updatePatient(id, request);
+
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<String> deletePatient(@PathVariable Long id) {
 
         patientService.deactivatePatient(id);
-        return ResponseEntity.ok("Patient with id: " + id + "deactivated successfully");
+        return ResponseEntity.ok("Patient with id: " + id + " deactivated successfully");
     }
 
 }
