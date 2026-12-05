@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.Optional;
 
 @RestController
-@RequestMapping("/hospitalPlus/allergies/")
+@RequestMapping("/hospitalPlus/allergies")
 public class AllergyController {
 
     private final AllergyService allergyService;
