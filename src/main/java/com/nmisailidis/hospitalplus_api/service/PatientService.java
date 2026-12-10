@@ -6,6 +6,7 @@ import com.nmisailidis.hospitalplus_api.mapper.PatientMapper;
 import com.nmisailidis.hospitalplus_api.repository.PatientRepository;
 import com.nmisailidis.hospitalplus_api.dto.PatientUpdateRequest;
 import com.nmisailidis.hospitalplus_api.entity.Patient;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -21,6 +22,7 @@ public class PatientService {
         this.patientMapper = patientMapper;
     }
 
+    @Transactional
     //creates a patient and adds it in the database
     public PatientResponse createPatient(PatientCreationRequest request) {
 
@@ -30,6 +32,7 @@ public class PatientService {
 
     }
 
+    @Transactional(readOnly = true)
     //calls database to return all patients
     public List<PatientResponse> getAllPatients() {
 
@@ -37,6 +40,7 @@ public class PatientService {
         return patientMapper.toResponseList(patients);
     }
 
+    @Transactional(readOnly = true)
     //searches a patient with its nationalId
     public PatientResponse searchPatient(String amka) {
 
@@ -46,6 +50,7 @@ public class PatientService {
 
     }
 
+    @Transactional(readOnly = true)
     public PatientResponse searchPatient(Long id) {
 
         Patient patient = patientRepository.findById(id)
@@ -54,6 +59,7 @@ public class PatientService {
 
     }
 
+    @Transactional
     //Hospital Management Systems never delete a patient, they deactivate them
     public void deactivatePatient(Long id) {
 
@@ -65,7 +71,7 @@ public class PatientService {
     }
 
 
-
+    @Transactional
     public PatientResponse updatePatient(Long id, PatientUpdateRequest request) {
 
         Patient existingPatient = patientRepository.findById(id)
