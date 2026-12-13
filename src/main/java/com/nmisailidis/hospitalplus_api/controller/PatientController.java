@@ -3,7 +3,6 @@ package com.nmisailidis.hospitalplus_api.controller;
 
 
 import com.nmisailidis.hospitalplus_api.dto.PatientResponse;
-import com.nmisailidis.hospitalplus_api.entity.Patient;
 import com.nmisailidis.hospitalplus_api.dto.PatientCreationRequest;
 import com.nmisailidis.hospitalplus_api.service.PatientService;
 import com.nmisailidis.hospitalplus_api.dto.PatientUpdateRequest;
@@ -60,7 +59,7 @@ public class PatientController {
     public ResponseEntity<String> deletePatient(@PathVariable Long id) {
 
         patientService.deactivatePatient(id);
-        return ResponseEntity.ok("Patient with id: " + id + " deactivated successfully");
+        return ResponseEntity.noContent().build();
     }
 
 }

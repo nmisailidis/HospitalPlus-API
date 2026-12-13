@@ -2,6 +2,7 @@ package com.nmisailidis.hospitalplus_api.service;
 
 import com.nmisailidis.hospitalplus_api.dto.PatientCreationRequest;
 import com.nmisailidis.hospitalplus_api.dto.PatientResponse;
+import com.nmisailidis.hospitalplus_api.exception.PatientNotFoundException;
 import com.nmisailidis.hospitalplus_api.mapper.PatientMapper;
 import com.nmisailidis.hospitalplus_api.repository.PatientRepository;
 import com.nmisailidis.hospitalplus_api.dto.PatientUpdateRequest;
@@ -45,7 +46,7 @@ public class PatientService {
     public PatientResponse searchPatient(String amka) {
 
         Patient patient = patientRepository.findByAmka(amka)
-                .orElseThrow(() -> new RuntimeException("The patient does not exist"));
+                .orElseThrow(() -> new PatientNotFoundException(amka));
         return patientMapper.toResponse(patient);
 
     }
@@ -54,7 +55,7 @@ public class PatientService {
     public PatientResponse searchPatient(Long id) {
 
         Patient patient = patientRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Patient not found with id: " + id));
+                .orElseThrow(() -> new PatientNotFoundException(id));
         return patientMapper.toResponse(patient);
 
     }
@@ -64,7 +65,7 @@ public class PatientService {
     public void deactivatePatient(Long id) {
 
         Patient patient = patientRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Patient not found with id: " + id));
+                .orElseThrow(() -> new PatientNotFoundException(id));
 
         patient.setActiveStatus(false);
         patientRepository.save(patient);
@@ -75,7 +76,7 @@ public class PatientService {
     public PatientResponse updatePatient(Long id, PatientUpdateRequest request) {
 
         Patient existingPatient = patientRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Patient not found with id: " + id));
+                .orElseThrow(() -> new PatientNotFoundException(id));
 
         Patient saved = patientMapper.updatePatient(request, existingPatient);
         patientRepository.save(saved);
